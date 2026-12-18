@@ -1,5 +1,16 @@
 #import "@preview/theorion:0.6.0": *
 
+#let zero-based-numbering(body) = {
+    let numbering-fn = (..nums) => {
+        let values = nums.pos()
+        values.at(0) -= 1
+        numbering("1.1", ..values)
+    }
+    set heading(numbering: numbering-fn)
+    set-theorion-numbering(_ => numbering-fn)
+    body
+}
+
 #let make_appendix_theorion = theorion-restate(
     filter: it => it.outlined and it.identifier == "theorem",
     render: it => it.render,
