@@ -21,8 +21,9 @@
 ├── main.pdf
 ├── main.typ # 主文件
 ├── README.md
-└── utils # 工具函数
-    └── utils.typ
+└── utils 
+    ├── utils.typ   # 工具函数
+    └── symbols.typ # 自定义符号
 ```
 
 ## 编译文档
@@ -40,7 +41,9 @@
    在终端中运行以下命令
 
 ```bash
-typst compile ./main.typ
+make        # typst 后台 watch，热更新
+make done   # 关闭热更新
+make build  # 编译
 ```
 
 3. 阅读
